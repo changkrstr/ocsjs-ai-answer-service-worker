@@ -89,6 +89,8 @@ Docker 部署见 `Dockerfile` / `docker-compose.yml`（`docker compose up -d`）
 
 ## OCS 配置
 
+使用全域名版本ocs脚本：[下载地址](https://github.com/ocsjs/ocsjs/releases/latest)
+
 在 OCS 自定义题库中添加（把 url 替换为你的部署地址）：
 
 ```json
