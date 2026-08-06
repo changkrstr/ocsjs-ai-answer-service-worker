@@ -1,0 +1,20 @@
+# 本地开发配置: wrangler dev --config wrangler.dev.toml
+# 指向本地 Mock OpenAI 服务器, 避免开发时产生真实 API 费用
+name = "ocsjs-ai-answer-service"
+main = "src/index.js"
+compatibility_date = "2025-08-01"
+
+[vars]
+OPENAI_API_BASE = "http://127.0.0.1:18099/v1"
+OPENAI_API_KEY = "test-key"
+OPENAI_MODEL = "mock-model"
+ENABLE_CACHE = "true"
+CACHE_EXPIRATION = "86400"
+MAX_TOKENS = "500"
+TEMPERATURE = "0.7"
+
+# 本地 dev 模式自动创建模拟 KV, id 随意
+[[kv_namespaces]]
+binding = "CACHE_KV"
+id = "dev-local-kv"
+preview_id = "dev-local-kv"

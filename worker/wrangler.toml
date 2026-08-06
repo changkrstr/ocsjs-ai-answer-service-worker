@@ -1,0 +1,25 @@
+name = "ocsjs-ai-answer-service"
+main = "src/index.js"
+compatibility_date = "2025-08-01"
+
+# 非机密配置 (机密用 wrangler secret put 或 Dashboard 设置: OPENAI_API_KEY, ACCESS_TOKEN)
+[vars]
+# 任何 OpenAI 兼容接口都可使用, 默认 DeepSeek (国内直连, 无需代理)
+OPENAI_API_BASE = "https://api.deepseek.com"
+OPENAI_MODEL = "deepseek-v4-flash"
+ENABLE_CACHE = "true"
+CACHE_EXPIRATION = "86400"
+MAX_TOKENS = "500"
+TEMPERATURE = "0.7"
+
+# 缓存 KV 命名空间
+# 部署前必须先创建自己的 namespace 并填入 id (属于各部署者账号, 不可共用):
+#   npx wrangler kv namespace create CACHE_KV
+# 或从 Cloudflare Dashboard (Workers > KV) 手动创建
+[[kv_namespaces]]
+binding = "CACHE_KV"
+id = "REPLACE_WITH_KV_ID"
+preview_id = "REPLACE_WITH_KV_ID"
+
+[observability]
+enabled = true
