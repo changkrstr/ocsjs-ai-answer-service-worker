@@ -11,6 +11,8 @@ ENABLE_CACHE = "true"
 CACHE_EXPIRATION = "86400"
 MAX_TOKENS = "500"
 TEMPERATURE = "0.7"
+# 设为 false 时禁用前端页面, 仅保留 API
+ENABLE_WEB = "true"
 
 # 缓存 KV 命名空间
 # 部署前必须先创建自己的 namespace 并填入 id (属于各部署者账号, 不可共用):

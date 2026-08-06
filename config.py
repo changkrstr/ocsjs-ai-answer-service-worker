@@ -34,3 +34,6 @@ class Config:
     # 缓存配置
     ENABLE_CACHE = os.getenv("ENABLE_CACHE", "True").lower() == "true"
     CACHE_EXPIRATION = int(os.getenv("CACHE_EXPIRATION", 86400))  # 默认缓存24小时
+    
+    # 页面配置: 设为 False 时禁用前端页面, 仅保留 API
+    ENABLE_WEB = os.getenv("ENABLE_WEB", "True").lower() == "true"

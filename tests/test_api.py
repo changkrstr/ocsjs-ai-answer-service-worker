@@ -246,5 +246,28 @@ class TestStatsAndDashboard(BaseApiTest):
         self.assertEqual(resp.status_code, 200)
 
 
+class TestDisableWeb(BaseApiTest):
+    """ENABLE_WEB=False 时禁用前端页面, 仅保留 API"""
+
+    def test_pages_disabled_but_api_works(self):
+        from config import Config
+        Config.ENABLE_WEB = False
+        try:
+            # 页面返回 404
+            for path in ["/", "/dashboard", "/docs"]:
+                resp = self.client.get(path)
+                self.assertEqual(resp.status_code, 404, f"{path} 应返回 404")
+                self.assertEqual(resp.get_json()["code"], 0)
+            # API 不受影响
+            resp = self.client.get("/api/health")
+            self.assertEqual(resp.status_code, 200)
+            self.assertEqual(resp.get_json()["status"], "ok")
+            self.mock.answer = "北京"
+            resp = self.search(title="禁用页面时仍可答题", type="single")
+            self.assertEqual(resp.get_json()["code"], 1)
+        finally:
+            Config.ENABLE_WEB = True
+
+
 if __name__ == "__main__":
     unittest.main()

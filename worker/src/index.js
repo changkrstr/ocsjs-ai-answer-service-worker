@@ -258,14 +258,19 @@ export default {
       return handleRecords();
     }
 
-    // 静态页面
-    if (path === "/" || path === "/index.html") return handlePage("index");
-    if (path === "/dashboard") return handlePage("dashboard");
-    if (path === "/docs") return handlePage("docs");
-    if (path === "/static/style.css") {
-      return new Response(PAGES.css, {
-        headers: { "Content-Type": "text/css; charset=utf-8" },
-      });
+    // 静态页面 (ENABLE_WEB=false 时禁用, 仅保留 API)
+    const cfg = configOf(env);
+    if (cfg.enableWeb) {
+      if (path === "/" || path === "/index.html") return handlePage("index");
+      if (path === "/dashboard") return handlePage("dashboard");
+      if (path === "/docs") return handlePage("docs");
+      if (path === "/static/style.css") {
+        return new Response(PAGES.css, {
+          headers: { "Content-Type": "text/css; charset=utf-8" },
+        });
+      }
+    } else if (path === "/" || path === "/dashboard" || path === "/docs" || path === "/static/style.css") {
+      return json({ code: 0, msg: "页面未启用" }, 404);
     }
 
     return json({ code: 0, msg: "接口不存在" }, 404);

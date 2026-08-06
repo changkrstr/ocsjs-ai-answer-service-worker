@@ -23,6 +23,7 @@
 - 🔄 **OCS 兼容**：完全兼容 OCS AnswererWrapper 题库接口（`/api/search`）
 - 🚀 **高性能**：Worker 版使用 Cloudflare KV 持久缓存；Flask 版使用内存缓存
 - 🔒 **安全可靠**：可选访问令牌验证（`ACCESS_TOKEN`）
+- 🔕 **仅 API 模式**：设置 `ENABLE_WEB=false` 可禁用前端页面，只保留接口（Worker 版在 `wrangler.toml` 的 `[vars]` 或 Dashboard 设置，自托管版在 `.env` 设置）
 - 💬 **多种题型**：单选、多选（`#` 分隔）、判断、填空
 - 📊 **统计面板**：实时监控服务状态与问答记录（`/dashboard`）
 
@@ -133,7 +134,7 @@ Docker 部署见 `Dockerfile` / `docker-compose.yml`（`docker compose up -d`）
 | `/api/stats` | GET | 统计信息（需令牌） |
 | `/api/records` | GET | 最近问答记录（Worker 版） |
 | `/api/cache/clear` | POST | 清空缓存（需令牌） |
-| `/` `/dashboard` `/docs` | GET | 首页 / 统计面板 / 接口文档 |
+| `/` `/dashboard` `/docs` | GET | 首页 / 统计面板 / 接口文档（`ENABLE_WEB=false` 时返回 404，仅保留 API） |
 
 完整文档见 [api_docs.md](api_docs.md)。
 

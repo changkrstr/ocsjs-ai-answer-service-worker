@@ -229,6 +229,8 @@ def get_stats():
 @app.route('/dashboard', methods=['GET'])
 def dashboard():
     """仪表盘 - 显示问答记录和系统状态"""
+    if not Config.ENABLE_WEB:
+        return jsonify({'code': 0, 'msg': '页面未启用'}), 404
     uptime_seconds = time.time() - start_time
     days = int(uptime_seconds // 86400)
     hours = int((uptime_seconds % 86400) // 3600)
@@ -248,11 +250,15 @@ def dashboard():
 @app.route('/', methods=['GET'])
 def index():
     """首页 - 显示Web界面"""
+    if not Config.ENABLE_WEB:
+        return jsonify({'code': 0, 'msg': '页面未启用'}), 404
     return render_template('index.html')
 
 @app.route('/docs', methods=['GET'])
 def docs():
     """API文档页面"""
+    if not Config.ENABLE_WEB:
+        return jsonify({'code': 0, 'msg': '页面未启用'}), 404
     with open('api_docs.md', 'r', encoding='utf-8') as f:
         content = f.read()
     

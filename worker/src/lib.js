@@ -87,6 +87,8 @@ export function configOf(env) {
     maxTokens: parseInt(env.MAX_TOKENS || "500", 10),
     temperature: parseFloat(env.TEMPERATURE || "0.7"),
     enableCache: (env.ENABLE_CACHE ?? "true").toString().toLowerCase() !== "false",
+    // 前端页面开关: false 时仅保留 API (/, /dashboard, /docs, /static 返回 404)
+    enableWeb: (env.ENABLE_WEB ?? "true").toString().toLowerCase() !== "false",
     // KV expirationTtl 最小值为 60 秒
     cacheExpiration: Math.max(parseInt(env.CACHE_EXPIRATION || "86400", 10), 60),
   };

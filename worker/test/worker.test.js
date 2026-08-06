@@ -327,6 +327,20 @@ test("静态页面: / /dashboard /docs /static/style.css", async () => {
   assert.match(css.headers.get("Content-Type"), /text\/css/);
 });
 
+test("ENABLE_WEB=false: 页面禁用但 API 正常", async () => {
+  const envNoWeb = makeEnv({ ENABLE_WEB: "false" });
+  for (const path of ["/", "/dashboard", "/docs", "/static/style.css"]) {
+    const resp = await callWorker(envNoWeb, "http://test.local" + path);
+    assert.equal(resp.status, 404, path + " 应返回 404");
+    assert.equal((await resp.json()).code, 0);
+  }
+  // API 不受影响
+  const health = await callWorker(envNoWeb, "http://test.local/api/health");
+  assert.equal(health.status, 200);
+  const search = await callWorker(envNoWeb, "http://test.local/api/search?title=" + encodeURIComponent("禁用页面时仍可答题"));
+  assert.equal((await search.json()).code, 1);
+});
+
 test("未知路由返回 404", async () => {
   const resp = await callWorker(env, "http://test.local/nope");
   assert.equal(resp.status, 404);

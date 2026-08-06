@@ -12,6 +12,7 @@ ENABLE_CACHE = "true"
 CACHE_EXPIRATION = "86400"
 MAX_TOKENS = "500"
 TEMPERATURE = "0.7"
+ENABLE_WEB = "true"
 
 # 本地 dev 模式自动创建模拟 KV, id 随意
 [[kv_namespaces]]
